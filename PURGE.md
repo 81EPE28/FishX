@@ -1,3 +1,21 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Purge vs. Replacement
 
 ## Core System, Kernel & Init
@@ -99,3 +117,8 @@
 ## Pinning & Toolchains
 
 - INSTEAD OF `lon`, `npins`, `tacks`, or Rust-bloated toolchains -> USE THIS: `nixtamal` (OCaml—memory-safe without Rust borrow-checker or toolchain bloat)
+
+# some sources / propaganda
+https://harmful.cat-v.org/software/
+https://suckless.org/sucks/
+https://suckless.org/rocks/
