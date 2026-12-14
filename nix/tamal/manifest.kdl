@@ -10,4 +10,14 @@ inputs {
 			| cut -f1
 		}
 	}
+	f_pkgs {
+		archive {
+			url "https://github.com/81EPE28/F-pkgs/archive/{{fresh_value}}.tar.gz"
+		}
+		hash algorithm=SHA-256
+		fresh-cmd {
+			$ git ls-remote "https://github.com/81EPE28/F-pkgs.git" --refs "refs/heads/main"
+			| cut -f1
+		}
+	}
 }

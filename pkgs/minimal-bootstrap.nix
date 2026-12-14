@@ -19,7 +19,7 @@ let
     if builderBin != null then
       builderBin
     else
-      "${resolvedFPkgs.mrsh}/bin/mrsh";
+      if resolvedFPkgs ? mrsh && resolvedFPkgs.mrsh != null then "${resolvedFPkgs.mrsh}/bin/mrsh" else "${resolvedFPkgs.sbase}/bin/sh";
   probeSrc = builtins.toFile "probe.c" ''
     #include <unistd.h>
     int main(void) {

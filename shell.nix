@@ -15,7 +15,7 @@ let
     if builderBin != null then
       builderBin
     else
-      "${resolvedFPkgs.mrsh}/bin/mrsh";
+      if resolvedFPkgs ? mrsh && resolvedFPkgs.mrsh != null then "${resolvedFPkgs.mrsh}/bin/mrsh" else "${resolvedFPkgs.sbase}/bin/sh";
 in
 builtins.derivation {
   name = "finix-shell";

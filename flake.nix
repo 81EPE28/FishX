@@ -4,7 +4,8 @@
   outputs =
     { self }:
     let
-      sources = import ./lon.nix;
+      sourcesFor = system: import ./nix/tamal { inherit system; };
+      sources = sourcesFor "x86_64-linux";
 
       systems = [
         "x86_64-linux"
@@ -22,7 +23,7 @@
 
       mkFPkgs =
         system:
-        import sources.f_pkgs {
+        import (sourcesFor system).f_pkgs {
           inherit system;
         };
 
@@ -30,19 +31,7 @@
         let
           fp = mkFPkgs final.stdenv.hostPlatform.system;
         in
-        {
-          inherit (fp)
-            bootMusl
-            cproc
-            dash
-            qbe
-            samurai
-            sbase
-            tccCompiler
-            tccLibs
-            ubase
-            ;
-        };
+        {} // builtins.listToAttrs (map (k: { name = k; value = fp.${k}; }) (builtins.filter (k: fp ? ${k}) [ "bootMusl" "cproc" "dash" "qbe" "samurai" "sbase" "tccCompiler" "tccLibs" "ubase" ]));
     in
     {
       nixosModules = import ./modules;
@@ -82,12 +71,7 @@
         {
           minimal-probe = minimal.staticProbe;
           musl-tcc-probe = minimal.muslTccProbe;
-          finix-sbase = fp.sbase;
-          finix-ubase = fp.ubase;
-          finix-samurai = fp.samurai;
-          finix-qbe = fp.qbe;
-          finix-cproc = fp.cproc;
-        }
+        } // builtins.listToAttrs (map (k: { name = "finix-" + k; value = fp.${k}; }) (builtins.filter (k: fp ? ${k}) [ "sbase" "ubase" "samurai" "qbe" "cproc" ]))
       );
 
       devShells = forSystems (
