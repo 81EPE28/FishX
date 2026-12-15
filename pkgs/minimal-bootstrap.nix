@@ -72,7 +72,7 @@ let
       probeCmd =
         "set -e\n"
         + "mkdir -p \"$out/bin\"\n"
-        + "\"${tinyccCompiler}/bin/tcc\" -static -B\"${tinyccLibs}/lib\" -I\"${bootMusl}/include\" -L\"${bootMusl}/lib\" \"${probeSrc}\" -o \"${outPath}\"\n";
+        + "\"${tinyccCompiler}/bin/tcc\" -static -B\"${tinyccLibs}\" -I\"${bootMusl}/include\" -L\"${tinyccLibs}\" -L\"${bootMusl}/lib\" \"${probeSrc}\" -o \"${outPath}\"\n";
     in
     builtins.derivation ({
       inherit name system;
