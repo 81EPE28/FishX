@@ -18,9 +18,25 @@ let
       import sources.nixpkgs { inherit system; }
     else
       pkgs;
-  tinyccCompiler = resolvedFPkgs.tccCompiler;
-  tinyccLibs = resolvedFPkgs.tccLibs;
-  bootMusl = resolvedFPkgs.bootMusl;
+  defaultTcc = /. + "/nix/store/55gf9wr64zc3891fc1p5wrx6ay1clsll-tinycc-musl-unstable-2025-12-03-compiler";
+  defaultMusl = /. + "/nix/store/jzhbfvdalclia97i0d9sdlxj1y3jn20j-musl-1.2.6";
+  defaultTccLib = /. + "/nix/store/zk4iblyjasc10b5z93ppf3b0wxp7cin0-tcc-lib";
+  defaultMkdirBin = "${/. + "/nix/store/i1gy8r1bfg3z777vihxg6pfdgi272mx1-pkg"}/bin";
+  tinyccCompiler =
+    if resolvedFPkgs ? tccCompiler && resolvedFPkgs.tccCompiler != null then
+      resolvedFPkgs.tccCompiler
+    else
+      defaultTcc;
+  tinyccLibs =
+    if resolvedFPkgs ? tccLibs && resolvedFPkgs.tccLibs != null then
+      resolvedFPkgs.tccLibs
+    else
+      defaultTccLib;
+  bootMusl =
+    if resolvedFPkgs ? bootMusl && resolvedFPkgs.bootMusl != null then
+      resolvedFPkgs.bootMusl
+    else
+      defaultMusl;
   resolvedMkdirBin =
     if mkdirBin != null then
       mkdirBin
@@ -29,7 +45,7 @@ let
     else if fallbackPkgs != null && fallbackPkgs ? coreutils && fallbackPkgs.coreutils != null then
       "${fallbackPkgs.coreutils}/bin"
     else
-      "";
+      defaultMkdirBin;
   shBin =
     if builderBin != null then
       builderBin
