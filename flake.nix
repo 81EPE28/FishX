@@ -58,17 +58,42 @@
         system:
         let
           boot = f-bootstrap.packages.${system};
+          localTcc = /. + "/nix/store/55gf9wr64zc3891fc1p5wrx6ay1clsll-tinycc-musl-unstable-2025-12-03-compiler";
+          localMusl = /. + "/nix/store/jzhbfvdalclia97i0d9sdlxj1y3jn20j-musl-1.2.6";
+          localTccLib = /. + "/nix/store/zk4iblyjasc10b5z93ppf3b0wxp7cin0-tcc-lib";
+          mkdirPkg = /. + "/nix/store/i1gy8r1bfg3z777vihxg6pfdgi272mx1-pkg";
+          chmodPkg = /. + "/nix/store/r6n9mldz4nhl413xp7agwb5xp9yw6n9s-pkg";
+          utilsPkg = /. + "/nix/store/bgnwrq80pn6h4hbiq21vzhvl83pgqmfq-pkg";
+          findPkg = /. + "/nix/store/x75giv11gycprf974iy0v5jzsya70i0z-pkg";
+          sortPkg = /. + "/nix/store/63699k06kh5gzhxif872gpvhcbd11fwd-pkg";
+          tarPkg = /. + "/nix/store/x3w4l476jqw2rxc665przc7mf3ysc6ma-gnutar-static-1.35";
+          gzipPkg = /. + "/nix/store/b1nfy4rbx69rc40f05c0q63bmqyk1mzx-gzip-static-1.14";
+          ccPath = if system == "x86_64-linux" then "${localTcc}/bin/tcc" else "${boot.tccCompiler}/bin/tcc";
+          libcIncPath = if system == "x86_64-linux" then "${localMusl}/include" else "${boot.bootMusl}/include";
+          libcLibPath = if system == "x86_64-linux" then "${localMusl}/lib" else "${boot.bootMusl}/lib";
+          tccLibPath = if system == "x86_64-linux" then localTccLib else boot.tccLibs;
+          extraBins =
+            if system == "x86_64-linux" then [
+              "${localTcc}/bin"
+              "${mkdirPkg}/bin"
+              "${chmodPkg}/bin"
+              "${utilsPkg}/bin"
+              "${findPkg}/bin"
+              "${sortPkg}/bin"
+              "${tarPkg}/bin"
+              "${gzipPkg}/bin"
+            ] else [
+              "${boot.tccCompiler}/bin"
+            ];
         in
         f-pkgs.lib.mkFPkgs system {
           mkPkgArgs = {
-            cc = "${boot.tccCompiler}/bin/tcc";
-            ar = "${boot.tccCompiler}/bin/tcc -ar";
-            libcInc = "${boot.bootMusl}/include";
-            libcLib = "${boot.bootMusl}/lib";
-            tccLibDir = boot.tccLibs;
-            extraPath = [
-              "${boot.tccCompiler}/bin"
-            ];
+            cc = ccPath;
+            ar = "${ccPath} -ar";
+            libcInc = libcIncPath;
+            libcLib = libcLibPath;
+            tccLibDir = tccLibPath;
+            extraPath = extraBins;
             static = true;
           };
           perpSrc = perp-src;
