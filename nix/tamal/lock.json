@@ -1,1 +1,10 @@
-{"v":"2.0.0","i":{"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/a349d4b3ce421fa2a68b233bf13609665ebf0884.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y="},"fv":"a349d4b3ce421fa2a68b233bf13609665ebf0884","ps":[]},"f_pkgs":{"sn":"f_pkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/81EPE28/F-pkgs/archive/6789c8c.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-fQbsgvuV7kBV8+lO3GiGKmsyjrY0qLIquOevPX4rhX4="},"fv":"6789c8c","ps":[]}},"p":{}}
+{"v":"2.0.0"
+,"i":{
+"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/a349d4b3ce421fa2a68b233bf13609665ebf0884.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y="},"fv":"a349d4b3ce421fa2a68b233bf13609665ebf0884","ps":[]}
+,"atinout":{"sn":"atinout-src","kd":[1,{"ft":0,"ur":"https://downloads.sourceforge.net/atinout/atinout-0.9.1.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-gnwx6jyn0dHEgvaOPsvtVe9HzUBo8/A2w0HE/jR5AbE="},"fv":null,"ps":[]}
+,"blake3_c":{"sn":"blake3_c-src","kd":[1,{"ft":0,"ur":"https://github.com/BLAKE3-team/BLAKE3/archive/df610ddc3b93841ffc59a87e3da659a15910eb46.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-IABVErXWYQFXZcwsFKfQhm3ox7UZUcW5uzVrGwsSp94="},"fv":"df610ddc3b93841ffc59a87e3da659a15910eb46","ps":[]}
+,"f_pkgs":{"sn":"f_pkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/81EPE28/F-pkgs/archive/6789c8c.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-fQbsgvuV7kBV8+lO3GiGKmsyjrY0qLIquOevPX4rhX4="},"fv":"6789c8c","ps":[]}
+,"perp":{"sn":"perp-src","kd":[1,{"ft":0,"ur":"http://b0llix.net/perp/distfiles/perp-2.07.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-YAExw6n0kCf/Y5wua0uM93LXy/+BJR8pGc+hZdr/fqI="},"fv":null,"ps":[]}
+}
+,"p":{}
+}

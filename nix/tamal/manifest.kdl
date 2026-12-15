@@ -20,4 +20,25 @@ inputs {
 			| cut -f1
 		}
 	}
+	perp {
+		archive {
+			url "http://b0llix.net/perp/distfiles/perp-2.07.tar.gz"
+		}
+		hash algorithm=SHA-256
+	}
+	blake3_c {
+		archive {
+			url "https://github.com/BLAKE3-team/BLAKE3/archive/{{fresh_value}}.tar.gz"
+		}
+		hash algorithm=SHA-256
+		fresh-cmd {
+			$ echo "df610ddc3b93841ffc59a87e3da659a15910eb46"
+		}
+	}
+	atinout {
+		archive {
+			url "https://downloads.sourceforge.net/atinout/atinout-0.9.1.tar.gz"
+		}
+		hash algorithm=SHA-256
+	}
 }
