@@ -28,6 +28,8 @@ let
   resolvedMkdir =
     if mkdirBin != null then
       mkdirBin
+    else if resolvedFPkgs ? sbase && resolvedFPkgs.sbase != null then
+      "${resolvedFPkgs.sbase}/bin/mkdir"
     else if fallbackPkgs != null && fallbackPkgs ? coreutils && fallbackPkgs.coreutils != null then
       "${fallbackPkgs.coreutils}/bin/mkdir"
     else
