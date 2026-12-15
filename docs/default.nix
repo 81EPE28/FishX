@@ -1,9 +1,9 @@
 # https://github.com/snugnug/hjem-rum/blob/main/docs/package.nix
 let
+  system = "x86_64-linux";
+  sources = import ../nix/tamal { inherit system; };
+  pkgs = import sources.nixpkgs { inherit system; };
   inherit (pkgs) lib;
-
-  sources = import ../lon.nix;
-  pkgs = import sources.nixpkgs { };
   modules = import ../modules;
 
   eval = lib.evalModules {

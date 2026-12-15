@@ -20,7 +20,7 @@
 ## Verified Artifacts & Engineering Rules
 
 - **Bootstrap & Static `dash`**:
-  - `https://github.com/81EPE28/F-bootstrap` (`main`) holds vendored `src/`, `lon.lock`, `default.nix`, and `flake.nix`, with `LON_OVERRIDE_*` support.
+  - `https://github.com/81EPE28/F-bootstrap` (`main`) holds vendored `src/`, `nix/tamal/`, `default.nix`, and `flake.nix`.
   - `F-bootstrap/default.nix` evaluates `./src` directly using `lib`, `config = { contentAddressedByDefault = false; }`, `buildPlatform`, `hostPlatform`, `checkMeta` (`assertValidity` + `commonMeta`), and `mkFetchurl` (`resolveMirror`).
   - `/nix/store/lwd6r37cp1f037rx9n38jvszqx0cx4wj-dash-0.5.13.5` is built statically via `mkTccPkg` (`tinycc-musl` + `bootMusl`); `readelf -d` confirms no dynamic section.
 - **`mkTccPkg` (`F-pkgs/pkgs/mk-tcc-pkg.nix`)**:
@@ -43,5 +43,5 @@
 
 1. Commit and push `F-bootstrap/default.nix`, route `F-pkgs` directly to `F-bootstrap` instead of `nixPkgs.minimal-bootstrap`, prune unneeded `glibc`/`python`/`gcc-latest` branches, and build/verify `sbase`, `ubase`, `qbe`, `cproc`, `samurai`, and `sdhcp` via `mkTccPkg`.
 2. Replace hardcoded `/bin/sh` and `SHELL=/bin/sh` assumptions in `mk-tcc-pkg.nix` with `F-pkgs`'s static `dash` and `sbase` tools where appropriate.
-3. Migrate from `lon.nix` / `lon.lock` to Nixtamal (`manifest.kdl` + generated `nix/tamal/` using `fetch-time=eval` and `sha256` on `archive`/`git` inputs) across `F-bootstrap`, `F-pkgs`, and `F-nix`, then remove `lon.nix` / `lon.lock`.
+3. Pin inputs via Nixtamal (`manifest.kdl` + generated `nix/tamal/` using `fetch-time=eval` and `sha256` on `archive`/`git` inputs) across `F-bootstrap`, `F-pkgs`, and `FishX`.
 4. Replace remaining `bash`, `coreutils`, and `gnumake` coupling in `F-nix` with `dash`, `sbase`, `ubase`, and `samurai`, verify `nix-store -qR` closures, and attack the Original Sin (`sources.nixpkgs` and NixOS module graph).

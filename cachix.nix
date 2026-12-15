@@ -1,6 +1,7 @@
 # nix-build ./cachix.nix | cachix push finix
 let
-  sources = import ./lon.nix;
+  system = "x86_64-linux";
+  sources = import ./nix/tamal { inherit system; };
   lib = import "${sources.nixpkgs}/lib";
   finix = import ./default.nix;
 
@@ -99,6 +100,7 @@ let
             configuration
             {
               nixpkgs.pkgs = import sources.nixpkgs {
+                inherit system;
                 hostPlatform = "x86_64-linux";
               };
             }
@@ -113,6 +115,7 @@ let
         #     configuration
         #     {
         #       nixpkgs.pkgs = import sources.nixpkgs {
+                inherit system;
         #         localSystem.config = "x86_64-unknown-linux-musl";
         #       };
         #     }

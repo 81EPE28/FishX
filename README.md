@@ -15,7 +15,7 @@ Decoupled, minimal NixOS fork (`x86_64-linux` first) separating init, shell, and
 - [x] Strip non-POSIX `sleep 0.1` and `X-mount.mkdir` from `modules/finit / sinit/mount.nix`, remove non-POSIX shell checks from `modules/boot/default.nix` and `modules/finit / sinit/switch-to-configuration.sh`, and drop `stdenvNoCC`/`pkgsMusl`/`oksh` from `pkgs/minimal-bootstrap.nix` and `shell.nix`.
 - [x] Set `modules/default.nix` to evaluate zero modules by default and clean `glibc`/`info`/`policycoreutils` coupling (`4b6f28d`, `3f9199b`, `modules/environment/default.nix`, `modules/finit / sinit/tmpfiles.nix`).
 - [ ] Commit and push `F-bootstrap/default.nix`, switch `F-pkgs` from `nixPkgs.minimal-bootstrap` to `F-bootstrap` direct `./src` evaluation, and build/verify static `sbase`, `ubase`, `qbe`, `cproc`, `samurai`, and `sdhcp`.
-- [ ] Migrate pinning from `lon.nix` / `lon.lock` to Nixtamal (`manifest.kdl` + `nix/tamal/` with `fetch-time=eval` and `sha256` on `archive`/`git` inputs) across `F-bootstrap`, `F-pkgs`, and `FishX`.
+- [x] Pinned inputs via Nixtamal (`manifest.kdl` + `nix/tamal/` with `fetch-time=eval` and `sha256` on `archive`/`git` inputs) across `F-bootstrap`, `F-pkgs`, and `FishX`.
 - [ ] Replace remaining `bash` (`pkgs.runtimeShell`), `coreutils`, and `gnumake` coupling in `FishX` with `dash`, `sbase`, `ubase`, and `samurai` from `F-pkgs`.
 - [ ] Decouple `sources.nixpkgs` and NixOS module bloat (the Original Sin) and wire `finit / sinit`, `sinit`, `sdhcp`, `smdev`, `nldev`, and `mrsh`.
 - [ ] Expand to `aarch64-linux`, RISC-V, mobile, routers, and non-Turing-complete configuration exploration.

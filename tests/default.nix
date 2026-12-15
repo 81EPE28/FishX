@@ -14,9 +14,10 @@
 {
   pkgs ?
     let
-      sources = import ../lon.nix;
+      system = "x86_64-linux";
+      sources = import ../nix/tamal { inherit system; };
     in
-    import sources.nixpkgs { },
+    import sources.nixpkgs { inherit system; },
 
   # callTest wraps mkTest - allows caller to customize test invocation
   # default is null, meaning use the standard testLib.mkTest

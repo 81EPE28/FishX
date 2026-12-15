@@ -3,26 +3,50 @@
   fPkgs ? null,
   system ? "x86_64-linux",
   builderBin ? null,
+  mkdirBin ? null,
+  extraPath ? "",
 }:
 let
-  sources = import ./lon.nix;
+  sources = import ./nix/tamal { inherit system; };
   resolvedFPkgs =
     if fPkgs != null then
       fPkgs
     else
-      import sources.f_pkgs { inherit pkgs system; };
+      import sources.f_pkgs (if pkgs != null then { inherit pkgs system; } else { inherit system; });
+  fallbackPkgs =
+    if (builderBin == null || mkdirBin == null) && pkgs == null then
+      import sources.nixpkgs { inherit system; }
+    else
+      pkgs;
   shBin =
     if builderBin != null then
       builderBin
+    else if fallbackPkgs != null && fallbackPkgs ? dash && fallbackPkgs.dash != null then
+      "${fallbackPkgs.dash}/bin/dash"
     else
-      if resolvedFPkgs ? mrsh && resolvedFPkgs.mrsh != null then "${resolvedFPkgs.mrsh}/bin/mrsh" else "${resolvedFPkgs.sbase}/bin/sh";
+      "/bin/sh";
+  resolvedMkdir =
+    if mkdirBin != null then
+      mkdirBin
+    else if fallbackPkgs != null && fallbackPkgs ? coreutils && fallbackPkgs.coreutils != null then
+      "${fallbackPkgs.coreutils}/bin/mkdir"
+    else
+      "mkdir";
+  mkCmd = "\"${resolvedMkdir}\" -p \"$out\"";
+  drvPath =
+    builtins.concatStringsSep ":" (
+      builtins.filter (p: p != "") [
+        extraPath
+        (if resolvedFPkgs ? sbase && resolvedFPkgs.sbase != null then "${resolvedFPkgs.sbase}/bin" else "")
+      ]
+    );
 in
-builtins.derivation {
+builtins.derivation ({
   name = "finix-shell";
   inherit system;
   builder = shBin;
   args = [
     "-c"
-    "mkdir -p \"$out\""
+    mkCmd
   ];
-}
+} // (if drvPath != "" then { PATH = drvPath; } else {}))
