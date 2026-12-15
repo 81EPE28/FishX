@@ -23,7 +23,7 @@
 
       mkFPkgs =
         system:
-        import /home/omen/Documents/Fshix/F-pkgs {
+        import (sourcesFor system).f_pkgs {
           inherit system;
         };
 
